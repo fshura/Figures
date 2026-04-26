@@ -1,5 +1,5 @@
-#ifndef figures_h
-#define figures_h
+#ifndef FIGURES_H
+#define FIGURES_H
 
 #include <iostream>
 #include <string>
@@ -10,11 +10,10 @@
 
 constexpr double PI = 3.1415926535;
 
-std::unique_ptr<Figure> addElement();
-
 template <typename T>
 T safePosInput(const std::string& cout){
 	T input;
+	std::cout << cout;
 	while(!(std::cin >> input) || input<0){
 		std::cin.clear();
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -74,5 +73,7 @@ class Triangle : public Figure {
 					  << "Площадь треугольника = " << getArea() << "\n\n";
 	}
 };
+
+std::unique_ptr<Figure> addElement();
 
 #endif

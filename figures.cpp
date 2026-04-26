@@ -21,7 +21,7 @@ std::unique_ptr<Figure> addElement(){
 			b = safePosInput<double>("Введите длину второй стороны треугольника: ");
 			c = safePosInput<double>("Введите длину третьей стороны треугольника: ");
 			if(!(a+b>c && a+c>b && b+c>a)){
-				std::cout << "Такого треугольника не существует!";
+				std::cout << "Такого треугольника не существует! \n";
 				return nullptr;
 			} else {
 			return std::make_unique<Triangle>(a,b,c);
